@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Minhoca Gigante Controlada pelo Mouse</title>
+<style>
+  html, body {
+    margin: 0; padding: 0;
+    overflow: hidden;
+    height: 100%;
+    background-color: black;
+    cursor: none; /* Esconde o cursor padrão */
+  }
+  canvas {
+    display: block;
+    background-color: black;
+  }
+</style>
+</head>
+<body>
+<canvas id="canvas"></canvas>
+
+<script>
+  const canvas = document.getElementById('canvas');
+  const ctx = canvas.getContext('2d');
+  let width, height;
+
+  function resize() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    canvas.width = width;
+    canvas.height = height;
+  }
+  resize();
+  window.addEventListener('resize', resize);
+
+  // Minhoca configurável
+  const segmentCount = 40;
+  const segmentLength = 20;
+  const segments = [];
+
+  // Inicializa segmentos na posição central da tela
+  for (let i = 0; i < segmentCount; i++) {
+    segments.push({x: width/2, y: height/2});
+  }
+
+  // Cores para os segmentos da minhoca
+  function getSegmentColor(i) {
+    const hue = (i * 360 / segmentCount + performance.now() / 10) % 360;
+    return `hsl(${hue}, 100%, 50%)`;
+  }
+
+  // Posição do mouse
+  let mouseX = width / 2;
+  let mouseY = height / 2;
+
+  // Flag para controlar o piscar do fundo
+  let mouseMoving = false;
+  let lastMoveTime = 0;
+
+  document.addEventListener('mousemove', (e) => {
+    mouseX = e.clientX;
+    mouseY = e.clientY;
+    mouseMoving = true;
+    lastMoveTime = performance.now();
+  });
+
+  function lerp(a, b, t) {
+    return a + (b - a) * t;
+  }
+
+  function draw() {
+    // Piscar do fundo enquanto o mouse se move (pisca por 300ms após movimento)
+    const now = performance.now();
+    if (mouseMoving && now - lastMoveTime < 300) {
+      // Cor aleatória brilhante para o fundo
+      const bgHue = Math.floor(Math.random() * 360);
+      ctx.fillStyle = `hsl(${bgHue}, 100%, 10%)`;
+    } else {
+      mouseMoving = false;
+      ctx.fillStyle = 'black';
+    }
+    ctx.fillRect(0, 0, width, height);
+
+    // Atualiza posição do primeiro segmento para seguir o mouse suavemente
+    const head = segments[0];
+    head.x = lerp(head.x, mouseX, 0.2);
+    head.y = lerp(head.y, mouseY, 0.2);
+
+    // Cada segmento segue o anterior
+    for (let i = 1; i < segmentCount; i++) {
+      const prev = segments[i - 1];
+      const curr = segments[i];
+
+      // Calcula direção do segmento para o anterior
+      const dx = prev.x - curr.x;
+      const dy = prev.y - curr.y;
+      const angle = Math.atan2(dy, dx);
+
+      // Posiciona o segmento na distância fixa atrás do anterior
+      curr.x = prev.x - Math.cos(angle) * segmentLength;
+      curr.y = prev.y - Math.sin(angle) * segmentLength;
+    }
+
+    // Desenha minhoca (círculos coloridos)
+    for (let i = segmentCount - 1; i >= 0; i--) {
+      const seg = segments[i];
+      ctx.beginPath();
+      ctx.fillStyle = getSegmentColor(i);
+      ctx.shadowColor = ctx.fillStyle;
+      ctx.shadowBlur = 15;
+      ctx.arc(seg.x, seg.y, 12 - i*0.2, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.shadowBlur = 0;
+    }
+
+    requestAnimationFrame(draw);
+  }
+
+  draw();
+</script>
+</body>
+</html>
