@@ -16,6 +16,17 @@ export default defineEval({
       },
     },
     {
+      id: "jogabilidade",
+      description: "A gameplay request gets a goal and controls.",
+      async test(t) {
+        await t.send(
+          "Defina a jogabilidade de um jogo de minhoca controlada pelo mouse: objetivo, controle e como a partida termina.",
+        );
+        t.succeeded();
+        t.check(t.reply, includes(/objetivo|controle|mouse|partida/i));
+      },
+    },
+    {
       id: "assets",
       description: "An asset request calls the GitHub search tool.",
       async test(t) {
