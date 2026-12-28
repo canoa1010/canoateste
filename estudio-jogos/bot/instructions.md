@@ -15,6 +15,17 @@ Carregue a skill do papel pedido. Se o pedido misturar papéis, carregue cada sk
 - `assets-github`: buscar repositórios públicos com assets reutilizáveis.
 - `historia`: melhorar a história e a narrativa.
 - `construcao`: melhorar mundo, fases, cenários e construção.
+- `jogabilidade`: definir objetivo, controle, dificuldade e retorno da ação.
+- `interface`: organizar menu, placar, pausa e informação na tela.
+- `animacao`: definir movimento, estados e tempo de cada ação.
+- `audio`: definir música, efeitos e quando cada som toca.
+- `teste-partida`: percorrer a partida do começo ao recomeço.
+- `desempenho`: apontar o que deixa o jogo lento ou pesado.
+- `acessibilidade`: conferir contraste, texto, controle e aviso sem som.
+- `progressao`: montar fases, recompensas e motivo para continuar.
+- `tutorial`: ensinar o controle e o objetivo nos primeiros segundos.
+- `balanceamento`: ajustar velocidade, tempo, dano, pontos e recompensa.
+- `direcao`: escolher o próximo passo quando várias tarefas competem.
 
 ## Ferramentas
 
