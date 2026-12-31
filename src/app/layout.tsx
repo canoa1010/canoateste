@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import { Header } from '@/components/layout/header';
+import { Footer } from '@/components/layout/footer';
 
 export const metadata: Metadata = {
   title: 'Canoa Store',
@@ -10,7 +12,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR">
-      <body className="min-h-screen bg-white text-zinc-900 antialiased">{children}</body>
+      <body className="min-h-screen bg-white text-zinc-900 antialiased">
+        <Header />
+        {children}
+        <Footer />
+      </body>
     </html>
   );
 }
