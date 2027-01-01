@@ -1,22 +1,28 @@
-import { prisma } from '@/lib/db';
-import { ProductCard } from '@/components/product-card';
-import Link from 'next/link';
+export default function Home() {
+  const products = [
+    { id: 1, name: 'Tênis Esportivo', price: 299.9, image: 'https://placehold.co/400x400?text=Tenis' },
+    { id: 2, name: 'Camiseta Básica', price: 59.9, image: 'https://placehold.co/400x400?text=Camiseta' },
+    { id: 3, name: 'Mochila Urban', price: 189.9, image: 'https://placehold.co/400x400?text=Mochila' },
+    { id: 4, name: 'Relógio Smart', price: 499.9, image: 'https://placehold.co/400x400?text=Relogio' },
+  ]
 
-export default async function Home() {
-  const products = await prisma.product.findMany({ take: 8, include: { images: true } });
   return (
-    <main className="mx-auto max-w-7xl px-4 py-10">
-      <section className="mb-12 rounded-2xl bg-brand-50 p-10 text-center">
-        <h1 className="text-4xl font-bold text-brand-900">Canoa Store</h1>
-        <p className="mt-3 text-lg text-brand-700">E-commerce moderno, acessível e rápido.</p>
-        <Link href="/catalogo" className="mt-6 inline-block rounded-xl bg-brand-600 px-6 py-3 text-white">Comprar agora</Link>
-      </section>
-      <h2 className="mb-4 text-2xl font-semibold">Mais vendidos</h2>
-      <div className="grid grid-cols-2 gap-4 md:grid-cols-4">
+    <section className="container mx-auto px-4 py-12">
+      <h1 className="text-3xl font-bold mb-8">Destaques</h1>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
         {products.map((p) => (
-          <ProductCard key={p.id} product={p} />
+          <div key={p.id} className="group border rounded-lg overflow-hidden hover:shadow-lg transition">
+            <img src={p.image} alt={p.name} className="w-full aspect-square object-cover" />
+            <div className="p-4">
+              <h2 className="font-semibold text-lg">{p.name}</h2>
+              <p className="text-primary font-bold mt-2">R$ {p.price.toFixed(2)}</p>
+              <button className="mt-4 w-full bg-primary text-primary-foreground py-2 rounded-md hover:opacity-90 transition">
+                Adicionar ao carrinho
+              </button>
+            </div>
+          </div>
         ))}
       </div>
-    </main>
-  );
+    </section>
+  )
 }
