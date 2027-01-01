@@ -1,20 +1,12 @@
-# Canoa Store
+# E-commerce UI Template
 
-E-commerce completo em Next.js 14 + Tailwind + Prisma + PostgreSQL.
+Template de e-commerce com UI moderna usando Next.js 14, Tailwind CSS e componentes shadcn/ui.
 
-## Setup
+## Começar
 
 ```bash
-cp .env.example .env
 npm install
-npx prisma migrate dev
-npm run prisma:seed
 npm run dev
 ```
 
-## Scripts
-- `npm run dev` — dev server
-- `npm run build` — build produção
-- `npm run typecheck` — typecheck
-- `npm run test` — unit tests
-- `npm run test:e2e` — e2e
+Abra http://localhost:3000

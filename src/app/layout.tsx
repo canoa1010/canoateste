@@ -1,22 +1,23 @@
-import type { Metadata } from 'next';
-import './globals.css';
-import { Header } from '@/components/layout/header';
-import { Footer } from '@/components/layout/footer';
+import './globals.css'
+import type { Metadata } from 'next'
+import { Header } from '@/components/Header'
 
 export const metadata: Metadata = {
-  title: 'Canoa Store',
-  description: 'E-commerce moderno, acessível e rápido.',
-  metadataBase: new URL('https://canoastore.example.com')
-};
+  title: 'E-commerce UI Template',
+  description: 'Template moderno para e-commerce',
+}
 
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode
+}) {
   return (
     <html lang="pt-BR">
-      <body className="min-h-screen bg-white text-zinc-900 antialiased">
+      <body>
         <Header />
-        {children}
-        <Footer />
+        <main className="min-h-screen">{children}</main>
       </body>
     </html>
-  );
+  )
 }
